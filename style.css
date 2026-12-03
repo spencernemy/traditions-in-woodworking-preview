@@ -245,6 +245,15 @@ html[data-services="compact"] .related-service .text-link { margin-top: 0; }
 .site-footer address { min-width: 0; font-style: normal; }
 .site-footer a:hover { color: var(--accent); }
 
+@media (min-width: 1024px) {
+  .explore-panel {
+    width: min(calc(100% - 48px), 1120px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .explore-panel a { height: 100%; }
+}
+
 @media (max-width: 900px) {
   .header-inner { grid-template-columns: 1fr auto auto; }
   .feature--reading { grid-template-columns: minmax(0, 1fr); }
