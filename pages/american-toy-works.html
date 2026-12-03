@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../services/service.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="toys.css">
   <script src="../services/menu.js" defer></script>
   <link rel="stylesheet" href="../review.css">
 </head>
@@ -66,168 +67,230 @@
 </header>
 <main id="main" class="service-page" tabindex="-1">
 <!-- description: Browse American Toy Works wooden building sets, dollhouses and books. Find assembly PDFs and how-to videos from Timberworks Toys. -->
-<section class="service-intro band--paper" aria-labelledby="toys-title">
+<section class="service-intro toy-shop-intro" aria-labelledby="toys-title">
   <div class="shell feature feature--reading">
     <div class="feature-copy service-copy">
-      <img src="../assets/remaining/toys/brand-logos.webp" srcset="../assets/remaining/toys/brand-logos-small.webp 480w, ../assets/remaining/toys/brand-logos.webp 800w" sizes="(max-width: 760px) 90vw, 45vw" width="800" height="250" alt="Timberworks Toys and American Toyworks logos" fetchpriority="high" decoding="async" class="toys-brand">
+      <img src="../assets/remaining/toys/fit/brand-logos.webp" width="776" height="222" alt="Timberworks Toys and American Toyworks logos" fetchpriority="high" decoding="async" class="toys-brand">
       <h1 id="toys-title">American Toy Works</h1>
+      <div class="actions" aria-label="Explore American Toy Works">
+        <a class="button button--accent" href="#catalog">Browse toys</a>
+        <a class="button button--outline" href="#resources">Assembly guides and videos</a>
+      </div>
+      <div class="page-links"><a href="#toys-story">Read the toy shop story</a></div>
       <p>At Traditions in Woodworking, we are proud to present our American Toyworks &amp; Timberworks Toys line of American-made dollhouses, block sets, and furniture. Quality children’s educational toys allow creativity, beauty, and craftsmanship to shine. These wooden educational toys are ideal for parents, grandparents, and Waldorf or Montessori schools that value the importance of children’s creative playtime. Wooden toys make great gifts for boys and girls.</p>
       <p>Our toys are tested and approved by kids! They suggest new ideas and give direction for our dollhouses, furniture, and wooden block sets. These toys are child-centered in an authentic, organic way.</p>
-      <ul class="page-jump">
-        <li><a href="#catalog">Browse the toy catalog</a></li>
-        <li><a href="#resources">Find assembly guides and videos</a></li>
-        <li><a href="#toys-story">Read the toy shop story</a></li>
-      </ul>
     </div>
     <figure class="service-photo toys-brand-photo">
-      <img src="../assets/remaining/toys/scattered-pieces.webp" srcset="../assets/remaining/toys/scattered-pieces-small.webp 480w, ../assets/remaining/toys/scattered-pieces.webp 1440w" sizes="(max-width: 760px) 90vw, 45vw" width="1440" height="957" alt="Wooden construction-set timbers and connectors laid out together" fetchpriority="high" decoding="async">
+      <img src="../assets/remaining/toys/fit/scattered-pieces.webp" srcset="../assets/remaining/toys/fit/scattered-pieces-small.webp 500w, ../assets/remaining/toys/fit/scattered-pieces.webp 1415w" sizes="(max-width: 760px) 90vw, 520px" width="1415" height="903" alt="Wooden construction-set timbers and connectors laid out together" fetchpriority="high" decoding="async">
     </figure>
   </div>
 </section>
 
-<section class="band band--oat" id="catalog" aria-label="Toy catalog">
+<section class="band toy-catalog" id="catalog" aria-labelledby="toy-catalog-title">
   <div class="shell">
-    <h2>Wooden building sets and books</h2>
-    <div class="product-grid">
-      <article>
-        <a href="./toy-cities-by-the-sea.html"><img src="../assets/remaining/toys/book-front.webp" alt="" width="450" height="450" loading="lazy" decoding="async"><h3>Cities by the Sea Book</h3></a>
-        <p>$15.99</p>
-      </article>
-      <article>
-        <a href="./toy-block-city.html"><img src="../assets/remaining/toys/block-city.webp" alt="" width="450" height="500" loading="lazy" decoding="async"><h3>Block City</h3></a>
-        <p>$99.00</p>
-      </article>
-      <article>
-        <a href="./toy-beautiful-building-blocks.html"><img src="../assets/remaining/toys/blocks.webp" alt="" width="310" height="310" loading="lazy" decoding="async"><h3>Beautiful Building Blocks</h3></a>
-        <p>$84.00</p>
-      </article>
-      <article>
-        <a href="./toy-wheeled-vehicle-toy-set.html"><img src="../assets/remaining/toys/wheeled.webp" alt="" width="450" height="450" loading="lazy" decoding="async"><h3>Wheeled Vehicle Toy Set</h3></a>
-        <p>$195.00</p>
-      </article>
-      <article>
-        <a href="./toy-king-set.html"><img src="../assets/remaining/toys/king.webp" alt="" width="450" height="450" loading="lazy" decoding="async"><h3>King Construction Toy Set</h3></a>
-        <p>$399.00</p>
-      </article>
-      <article>
-        <a href="./toy-cottage-bridge-toy-set.html"><img src="../assets/remaining/toys/cottage.webp" alt="" width="500" height="500" loading="lazy" decoding="async"><h3>Cottage and Bridge Toy Set</h3></a>
-        <p>$185.00</p>
-      </article>
-    </div>
+    <h2 id="toy-catalog-title">Toy catalog</h2>
+    <p class="toy-catalog-terms">Browse product details and listed prices here. Use the live product link on each page to check availability and order.</p>
+    <nav class="page-links" aria-label="Toy catalog sections">
+      <a href="#building-sets">Building sets and books</a>
+      <a href="#dollhouses">Dollhouses and bookcases</a>
+      <a href="#assembly-downloads">Assembly downloads</a>
+    </nav>
+    <section class="toy-collection" aria-labelledby="building-sets">
+      <h3 id="building-sets">Wooden building sets and books</h3>
+      <div class="toy-catalog-grid">
+        <article class="toy-tile">
+          <a href="./toy-cities-by-the-sea.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/book-front.webp" alt="" width="447" height="328" loading="lazy" decoding="async"></span>
+            <h4>Cities by the Sea Book</h4>
+            <span class="toy-tile-price">$15.99</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-block-city.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/block-city.webp" alt="" width="450" height="432" loading="lazy" decoding="async"></span>
+            <h4>Block City</h4>
+            <span class="toy-tile-price">$99.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-beautiful-building-blocks.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/blocks.webp" alt="" width="188" height="310" loading="lazy" decoding="async"></span>
+            <h4>Beautiful Building Blocks</h4>
+            <span class="toy-tile-price">$84.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-wheeled-vehicle-toy-set.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/wheeled.webp" alt="" width="450" height="376" loading="lazy" decoding="async"></span>
+            <h4>Wheeled Vehicle Toy Set</h4>
+            <span class="toy-tile-price">$195.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-king-set.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/king.webp" alt="" width="450" height="305" loading="lazy" decoding="async"></span>
+            <h4>King Construction Toy Set</h4>
+            <span class="toy-tile-price">$399.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-cottage-bridge-toy-set.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/cottage.webp" alt="" width="500" height="326" loading="lazy" decoding="async"></span>
+            <h4>Cottage and Bridge Toy Set</h4>
+            <span class="toy-tile-price">$185.00</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="toy-collection" aria-labelledby="dollhouses">
+      <h3 id="dollhouses">Dollhouses and bookcases</h3>
+      <div class="toy-catalog-grid">
+        <article class="toy-tile">
+          <a href="./toy-tiny-dollhouse.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/tiny.webp" alt="" width="735" height="630" loading="lazy" decoding="async"></span>
+            <h4>Tiny Dollhouse</h4>
+            <span class="toy-tile-price">$120.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-medium-dollhouse.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/medium.webp" alt="" width="827" height="753" loading="lazy" decoding="async"></span>
+            <h4>Medium Dollhouse</h4>
+            <span class="toy-tile-price">$219.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-large-dollhouse.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/large.webp" alt="" width="600" height="509" loading="lazy" decoding="async"></span>
+            <h4>Large Dollhouse</h4>
+            <span class="toy-tile-price">$269.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-grand-dollhouse.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/grand.webp" srcset="../assets/remaining/toys/grand-small.webp 440w, ../assets/remaining/toys/grand.webp 1000w" sizes="(max-width: 760px) 90vw, 520px" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
+            <h4>Grand Dollhouse</h4>
+            <span class="toy-tile-price">$649.00</span>
+          </a>
+        </article>
+        <article class="toy-tile">
+          <a href="./toy-scalloped-bookcase.html">
+            <span class="toy-tile-photo"><img src="../assets/remaining/toys/fit/bookcase.webp" srcset="../assets/remaining/toys/fit/bookcase-small.webp 500w, ../assets/remaining/toys/fit/bookcase.webp 900w" sizes="(max-width: 760px) 44vw, 225px" alt="" width="900" height="673" loading="lazy" decoding="async"></span>
+            <h4>Scalloped Bookcase</h4>
+            <span class="toy-tile-price">$199.00</span>
+          </a>
+        </article>
+      </div>
+    </section>
   </div>
 </section>
 
-<section class="band band--paper" aria-label="Dollhouses and bookcases">
-  <div class="shell">
-    <h2>Dollhouses and bookcases</h2>
-    <div class="product-grid">
-      <article>
-        <a href="./toy-tiny-dollhouse.html"><img src="../assets/remaining/toys/tiny.webp" srcset="../assets/remaining/toys/tiny-small.webp 440w, ../assets/remaining/toys/tiny.webp 1040w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 43vw, 300px" alt="" width="1040" height="1040" loading="lazy" decoding="async"><h3>Tiny Dollhouse</h3></a>
-        <p>$120.00</p>
-      </article>
-      <article>
-        <a href="./toy-medium-dollhouse.html"><img src="../assets/remaining/toys/medium.webp" srcset="../assets/remaining/toys/medium-small.webp 440w, ../assets/remaining/toys/medium.webp 1040w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 43vw, 300px" alt="" width="1040" height="1040" loading="lazy" decoding="async"><h3>Medium Dollhouse</h3></a>
-        <p>$219.00</p>
-      </article>
-      <article>
-        <a href="./toy-large-dollhouse.html"><img src="../assets/remaining/toys/large.webp" srcset="../assets/remaining/toys/large-small.webp 440w, ../assets/remaining/toys/large.webp 600w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 43vw, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"><h3>Large Dollhouse</h3></a>
-        <p>$269.00</p>
-      </article>
-      <article>
-        <a href="./toy-grand-dollhouse.html"><img src="../assets/remaining/toys/grand.webp" srcset="../assets/remaining/toys/grand-small.webp 440w, ../assets/remaining/toys/grand.webp 1000w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 43vw, 300px" alt="" width="1000" height="1000" loading="lazy" decoding="async"><h3>Grand Dollhouse</h3></a>
-        <p>$649.00</p>
-      </article>
-      <article>
-        <a href="./toy-scalloped-bookcase.html"><img src="../assets/remaining/toys/bookcase.webp" srcset="../assets/remaining/toys/bookcase-small.webp 440w, ../assets/remaining/toys/bookcase.webp 900w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 43vw, 300px" alt="" width="900" height="900" loading="lazy" decoding="async"><h3>Scalloped Bookcase</h3></a>
-        <p>$199.00</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band band--linen" id="resources" aria-labelledby="toys-resources">
+<section class="band band--linen toy-band" id="resources" aria-labelledby="toys-resources">
   <div class="shell">
     <div class="service-reading">
       <h2 id="toys-resources">Assembly guides and resources</h2>
       <p>Download assembly instructions for our products and view our how-to videos.</p>
       <p>Have a question? We’re here to help! Please email us at <a href="mailto:traditionsinwood@usa.net">traditionsinwood@usa.net</a>.</p>
     </div>
-    <h3 class="toys-video-heading">Download assembly instructions</h3>
-    <ul class="photo-grid toy-resource-guides">
-      <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/dollhouse_front_and_back.pdf"><img src="../assets/remaining/toys/resource-dollhouse.webp" width="300" height="186" alt="" loading="lazy" decoding="async"><span>Dollhouse assembly instructions (PDF)</span></a></li>
-      <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/wheeled_vehicle_instructions.pdf"><img src="../assets/remaining/toys/wheeled-car.webp" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Wheeled Vehicle Toy Set assembly instructions (PDF)</span></a></li>
-      <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/bookcase_front_and_back.pdf"><img src="../assets/remaining/toys/resource-bookcase.webp" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Scalloped Bookcase assembly instructions (PDF)</span></a></li>
-    </ul>
-    <h3 class="toys-video-heading">Watch the how-to videos</h3>
-    <div class="service-grid service-grid--lined">
-      <div>
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=zNgBCcKTRiE"><img src="../assets/remaining/toys/video-assemble-dollhouse.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Assemble a dollhouse (YouTube)</span></a>
-        <p>Build your Waldorf-inspired dollhouse with this short step-by-step guide presented by Timberworks Toys owner, Chris Heston. Easily assembled and disassembled like a puzzle, the dollhouse features natural wood pieces handcrafted from durable Birch wood.</p>
+    <nav class="page-links" aria-label="Assembly resources">
+      <a href="#assembly-downloads">PDF guides</a>
+      <a href="#assembly-videos">How-to videos</a>
+    </nav>
+    <section class="toy-downloads" aria-labelledby="assembly-downloads">
+      <h3 id="assembly-downloads">Download assembly instructions</h3>
+      <ul class="toy-guide-list">
+        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/dollhouse_front_and_back.pdf"><img src="../assets/remaining/toys/fit/resource-dollhouse.webp" width="213" height="181" alt="" loading="lazy" decoding="async"><span>Dollhouse assembly instructions (PDF)</span></a></li>
+        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/wheeled_vehicle_instructions.pdf"><img src="../assets/remaining/toys/fit/wheeled-car.webp" width="297" height="168" alt="" loading="lazy" decoding="async"><span>Wheeled Vehicle Toy Set assembly instructions (PDF)</span></a></li>
+        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2022/10/bookcase_front_and_back.pdf"><img src="../assets/remaining/toys/fit/resource-bookcase.webp" width="300" height="222" alt="" loading="lazy" decoding="async"><span>Scalloped Bookcase assembly instructions (PDF)</span></a></li>
+      </ul>
+      <div class="faq-list toy-legacy-guides">
+        <details>
+          <summary>Original product-page instruction PDFs<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+          <ul class="page-list">
+            <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/dollhouse_assembly_instructions_pages_1_and_2.pdf">Original dollhouse instructions (PDF)</a></li>
+            <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/wheeled_vehicle_instructions.pdf">Original Wheeled Vehicle Set instructions (PDF)</a></li>
+            <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/bookcase_instructions_pages_1_and_2.pdf">Original Scalloped Bookcase instructions (PDF)</a></li>
+          </ul>
+        </details>
       </div>
-      <div>
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=s17y-yGyxZY"><img src="../assets/remaining/toys/video-covered-bridge.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Build a covered bridge (YouTube)</span></a>
-        <p>Learn how to make a covered bridge with Timberworks Toys award-winning wooden play-sets. These American-made toys encourage imaginative play. Our environmentally friendly wooden building blocks are perfect for Montessori and Waldorf schools!</p>
-      </div>
-      <div>
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=goCUvcqc8yQ"><img src="../assets/remaining/toys/video-toy-airplane.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Build a wooden toy airplane (YouTube)</span></a>
-        <p>Assemble a wooden toy airplane with Timberworks Toys. Kids will have a blast building cars, airplanes, and toy trucks with the Wheeled Vehicle Toy Set. Timberworks Toys natural wooden log toys are made in the USA.</p>
-      </div>
-      <div>
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=DoTpa0MD97g"><img src="../assets/remaining/toys/video-toy-car.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Build a wooden toy car (YouTube)</span></a>
-        <p>Make a wooden toy car with Timberworks Toys play-sets. Our natural wooden toy construction sets promote children’s hands-on learning. Let your imagination take the wheel with our heirloom-quality Wheeled Vehicle Toy Set!</p>
-      </div>
-      <div>
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=XMhlyANhEis"><img src="../assets/remaining/toys/video-small-house.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Build a small wooden house (YouTube)</span></a>
-        <p>Discover how to build a small house with Timberworks Toys. This toy set is designed to invite children’s pretend play by building log cabins, bridges, and more. Our eco-friendly toys are handmade by American cabinetmakers.</p>
-      </div>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>Original product-page instruction PDFs<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
-        <ul class="page-list">
-        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/dollhouse_assembly_instructions_pages_1_and_2.pdf">Original dollhouse instructions (PDF)</a></li>
-        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/wheeled_vehicle_instructions.pdf">Original Wheeled Vehicle Set instructions (PDF)</a></li>
-        <li><a href="https://traditionsinwoodworking.com/wp-content/uploads/2018/10/bookcase_instructions_pages_1_and_2.pdf">Original Scalloped Bookcase instructions (PDF)</a></li>
-        </ul>
-      </details>
-    </div>
+    </section>
   </div>
 </section>
 
-<section class="band band--paper" aria-labelledby="toys-story">
+<section class="band band--paper toy-band" aria-labelledby="assembly-videos">
   <div class="shell">
-    <div class="service-reading">
+    <h2 id="assembly-videos">Watch the how-to videos</h2>
+    <ul class="toy-video-list">
+      <li>
+        <a class="toy-video-link" href="https://www.youtube.com/watch?v=zNgBCcKTRiE"><img src="../assets/remaining/toys/fit/video-assemble-dollhouse.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Assemble a dollhouse (YouTube)</span></a>
+        <p>Build your Waldorf-inspired dollhouse with this short step-by-step guide presented by Timberworks Toys owner, Chris Heston. Easily assembled and disassembled like a puzzle, the dollhouse features natural wood pieces handcrafted from durable Birch wood.</p>
+      </li>
+      <li>
+        <a class="toy-video-link" href="https://www.youtube.com/watch?v=s17y-yGyxZY"><img src="../assets/remaining/toys/fit/video-covered-bridge.webp" width="480" height="272" alt="" loading="lazy" decoding="async"><span>Build a covered bridge (YouTube)</span></a>
+        <p>Learn how to make a covered bridge with Timberworks Toys award-winning wooden play-sets. These American-made toys encourage imaginative play. Our environmentally friendly wooden building blocks are perfect for Montessori and Waldorf schools!</p>
+      </li>
+      <li>
+        <a class="toy-video-link" href="https://www.youtube.com/watch?v=goCUvcqc8yQ"><img src="../assets/remaining/toys/fit/video-toy-airplane.webp" width="480" height="272" alt="" loading="lazy" decoding="async"><span>Build a wooden toy airplane (YouTube)</span></a>
+        <p>Assemble a wooden toy airplane with Timberworks Toys. Kids will have a blast building cars, airplanes, and toy trucks with the Wheeled Vehicle Toy Set. Timberworks Toys natural wooden log toys are made in the USA.</p>
+      </li>
+      <li>
+        <a class="toy-video-link" href="https://www.youtube.com/watch?v=DoTpa0MD97g"><img src="../assets/remaining/toys/fit/video-toy-car.webp" width="480" height="271" alt="" loading="lazy" decoding="async"><span>Build a wooden toy car (YouTube)</span></a>
+        <p>Make a wooden toy car with Timberworks Toys play-sets. Our natural wooden toy construction sets promote children’s hands-on learning. Let your imagination take the wheel with our heirloom-quality Wheeled Vehicle Toy Set!</p>
+      </li>
+      <li>
+        <a class="toy-video-link" href="https://www.youtube.com/watch?v=XMhlyANhEis"><img src="../assets/remaining/toys/fit/video-small-house.webp" width="480" height="271" alt="" loading="lazy" decoding="async"><span>Build a small wooden house (YouTube)</span></a>
+        <p>Discover how to build a small house with Timberworks Toys. This toy set is designed to invite children’s pretend play by building log cabins, bridges, and more. Our eco-friendly toys are handmade by American cabinetmakers.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--linen toy-band" aria-labelledby="toys-story">
+  <div class="shell toy-story-feature">
+    <div class="service-copy">
       <h2 id="toys-story">Timberworks Toys</h2>
       <p>Our mission is to create a robust, wooden construction set manufactured in the United States. American suppliers have been chosen to supply materials and by buying these products you are helping support hundreds of American jobs.</p>
       <p>Timberworks Toys would like to thank you for your support of American entrepreneurship and manufacturing.</p>
       <p>This is our mission and our passion.</p>
-      <h3>Story</h3>
+    </div>
+    <div class="toy-promo"><a class="toy-video-link" href="https://www.youtube.com/watch?v=o4y-A4kanWc"><img src="../assets/remaining/toys/fit/video-timberworks.webp" width="480" height="256" alt="" loading="lazy" decoding="async"><span>Timberworks Toys video (YouTube)</span></a></div>
+  </div>
+</section>
+
+<section class="band band--paper toy-band" aria-labelledby="timberworks-family">
+  <div class="shell">
+    <div class="service-reading toy-reading">
+      <h2 id="timberworks-family">Story</h2>
       <p>One day, Mom made the suggestion, “Why don’t you make some log toys for our son?” Dad, being a highly skilled cabinetmaker, started to work during “father-son time” and Timberworks Toys was born! Inspired by the father-son dynamic we have made new pieces to expand the set to build bridges and cars.</p>
       <p>Timberworks Toys is now the home of American heirloom-quality wooden toys.</p>
       <p>Share our father-son product with your child, and future generations.</p>
       <p>Timberworks Toys would like to thank everyone that supported us, from our friends to our suppliers, in this endeavor.</p>
       <p>Timberworks. A father’s dedication to his son.</p>
-      <h3>Our Products</h3>
-      <p>For generations, craftsmen have made wooden toys for children. Father and master cabinetmaker, Chris Heston, would like to welcome you to explore his remarkable line of quality American made toys at Timberworks Toys.</p>
-      <p>This new line of large timbers, widgets and wheels unlocks unlimited creative potential. Inspired by traditional wooden log sets, Timberworks Toys presents new innovations and versatility with the inclusion of wheels and widgets.</p>
-      <p>Timberworks creations are educational and fun with large-scale lines that emphasize the intrinsic value of understanding collaboration and design of bridges, log homes, multi-story buildings, cars, and unlocks your child’s imagination.</p>
-      <div class="page-links">
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=o4y-A4kanWc"><img src="../assets/remaining/toys/video-timberworks.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Timberworks Toys video (YouTube)</span></a>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="band band--linen" aria-labelledby="toys-history">
+<section class="band band--oat toy-band" aria-labelledby="timberworks-products">
   <div class="shell">
-    <div class="service-reading">
+    <div class="service-reading toy-reading">
+      <h2 id="timberworks-products">Our Products</h2>
+      <p>For generations, craftsmen have made wooden toys for children. Father and master cabinetmaker, Chris Heston, would like to welcome you to explore his remarkable line of quality American made toys at Timberworks Toys.</p>
+      <p>This new line of large timbers, widgets and wheels unlocks unlimited creative potential. Inspired by traditional wooden log sets, Timberworks Toys presents new innovations and versatility with the inclusion of wheels and widgets.</p>
+      <p>Timberworks creations are educational and fun with large-scale lines that emphasize the intrinsic value of understanding collaboration and design of bridges, log homes, multi-story buildings, cars, and unlocks your child’s imagination.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--linen toy-band" aria-labelledby="toys-history">
+  <div class="shell toy-story-feature toy-story-feature--reverse">
+    <div class="service-copy">
       <h2 id="toys-history">American Toyworks</h2>
       <p>Quality children’s educational toys available at American Toyworks allow creativity, beauty, and craftsmanship to shine. Children learn through authentic play. Buying wooden educational toys at American Toyworks is ideal for parents, grandparents, and Waldorf or Montessori schools that value the importance of children’s creative playtime. The building blocks and dollhouses encourage children to play and wooden toys make great gifts for boys and girls.</p>
       <h3>History</h3>
       <p>I am a father and a cabinetmaker. Like you, I want my children to enjoy their childhood and play in inventive ways with the best toys available on the market. Originally, these natural wooden toys were made and designed for my own children. I had no intention of marketing them to other families. Soon, my cabinetry clients noticed the building blocks and wanted to know how to order them for their own children. The toys currently available at American Toyworks are made with the same hands and tools that we use to make luxury custom cabinets and bookshelves. Children are involved in the design process along the way, as they are the ones who can test and approve new ideas and directions. These toys are not made by a think-tank, nor a committee in a boardroom; they are child-centered in an authentic, organic way.</p>
-      <div class="page-links">
-        <a class="toy-video-link" href="https://www.youtube.com/watch?v=Ay81nuvzMgI"><img src="../assets/remaining/toys/video-american-toy-works.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>American Toy Works video (YouTube)</span></a>
-      </div>
+    </div>
+    <div class="toy-story-media">
+      <div class="toy-promo"><a class="toy-video-link" href="https://www.youtube.com/watch?v=Ay81nuvzMgI"><img src="../assets/remaining/toys/fit/video-american-toy-works.webp" width="480" height="272" alt="" loading="lazy" decoding="async"><span>American Toy Works video (YouTube)</span></a></div>
       <aside class="service-owner-note" aria-label="Owner review">
         <strong>Owner review</strong>
         <p>Confirm manufacturing and sourcing claims, the number of jobs supported, and the testing, award and environmental wording before publication.</p>
