@@ -1,0 +1,37 @@
+.review-banner {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--linen);
+  color: var(--ink);
+  font-size: .9375rem;
+}
+.review-banner .shell,
+.review-banner nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+.review-banner .shell { justify-content: space-between; }
+.review-banner nav a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 700;
+}
+.review-banner [aria-current="page"] { color: var(--ink); }
+.review-live-label,
+.review-faq-label {
+  display: inline-block;
+  padding-inline: .35em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: .8em;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.cart { align-content: center; }
+.review-faq-intro { margin-top: 14px; max-width: 66ch; color: var(--secondary); }
+.review-faq-label { color: var(--accent); margin-inline-start: .25em; }
