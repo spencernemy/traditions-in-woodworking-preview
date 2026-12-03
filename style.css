@@ -76,8 +76,9 @@ summary::-webkit-details-marker { display: none; }
 .explore-panel li { min-width: 0; }
 .explore-panel a { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 8px 9px; line-height: 1.25; text-decoration: none; font-size: .95rem; }
 .explore-panel a .icon { color: var(--accent); }
-.explore-panel li:nth-child(-n+4) a { font-weight: 700; background: var(--linen); }
-.explore-panel a:hover, .explore-panel li:nth-child(-n+4) a:hover { background: var(--oat); text-decoration: underline; }
+.explore-panel a[aria-current] { text-decoration: underline; }
+.explore-panel a:hover { background: var(--oat); text-decoration: underline; }
+.explore-panel a:focus-visible { outline-offset: -3px; }
 .cart { min-width: 44px; min-height: 44px; justify-self: end; display: grid; place-items: center; color: var(--walnut); }
 .cart:hover { color: var(--accent); }
 

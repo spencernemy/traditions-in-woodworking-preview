@@ -8,6 +8,11 @@
 .service-intro { padding-block: clamp(44px, 6vw, 94px); }
 .service-intro h1 { max-width: 20ch; }
 .service-intro .actions { margin-top: 24px; }
+.service-intro--compact { padding-block: clamp(38px, 4.8vw, 70px); }
+.service-intro--compact .service-reading { margin-inline: auto; text-align: center; }
+.service-intro--compact h1 { max-width: 100%; }
+.service-intro--compact p { max-width: 59ch; margin-inline: auto; }
+.service-intro--compact .actions { justify-content: center; }
 .button--accent { color: var(--paper); background: var(--accent); }
 .button--accent:hover { background: var(--walnut); }
 .button--outline { border-color: var(--accent); color: var(--accent); }
@@ -23,12 +28,21 @@
 .service-grid p { margin-top: 10px; color: var(--secondary); }
 .service-grid--lined { margin-top: clamp(22px, 4vw, 48px); column-gap: clamp(24px, 6vw, 88px); row-gap: 24px; }
 .service-grid--lined > * { border-top: 1px solid var(--line); padding-top: 17px; }
+.service-destinations { margin-top: clamp(22px, 3vw, 38px); }
+.service-destinations h3 { margin-top: 15px; }
+.service-destinations img { aspect-ratio: 1.85; }
+.service-band-brief { padding-block: clamp(30px, 4vw, 56px); }
+.service-planning { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.service-planning .service-reading > :first-child { margin-top: 0; }
+.service-owner-note { max-width: 66ch; margin-top: 1rem; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); color: var(--secondary); font-size: .9375rem; }
+.service-owner-note .faq-review-note { margin-top: 2px; font-weight: 400; color: inherit; }
 .service-photo { margin: 0; }
 .service-photo img { background: var(--oat); object-fit: cover; object-position: var(--photo-position, center); }
 .service-photo--wide img { aspect-ratio: 1.52; }
 .service-photo--portrait img { aspect-ratio: 1.12; }
 .service-photo figcaption { margin-top: 8px; color: var(--secondary); font-size: .95rem; }
 .service-photo--paired img { aspect-ratio: 1.42; }
+.service-page .service-photo--detail { max-width: 480px; justify-self: center; }
 .service-list { padding-inline-start: 1.25em; }
 .service-list li + li { margin-top: .35em; }
 .service-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 1rem; }

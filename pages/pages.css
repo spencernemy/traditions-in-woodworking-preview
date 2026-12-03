@@ -1,0 +1,91 @@
+/* Supplemental layouts for business and product pages. */
+.page-jump, .product-links { display: flex; flex-wrap: wrap; gap: 0 22px; padding: 0; margin: 16px 0 0; list-style: none; }
+.page-jump a, .product-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-weight: 700; }
+.photo-grid, .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr)); align-items: start; gap: 22px; margin-top: 24px; }
+.photo-grid figure, .product-grid figure { margin: 0; }
+.photo-grid :is(img, picture), .product-grid :is(img, picture) { width: 100%; display: block; }
+.photo-grid img, .product-grid img { aspect-ratio: 1.45; object-fit: cover; background: var(--linen); }
+.product-grid img { object-fit: contain; }
+.photo-grid figcaption, .product-grid figcaption { margin-top: 8px; color: var(--secondary); }
+.product-grid article > a { display: block; text-decoration: none; }
+.product-grid article > a:hover h3 { text-decoration: underline; }
+.product-grid article h3 { margin-top: 12px; }
+.product-grid article p { margin-top: 4px; }
+.flooring-swatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.gallery-grid a { display: block; }
+@media (max-width: 560px) {
+  .flooring-swatches, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+.page-list { margin-top: 18px; padding-left: 1.25em; }
+.page-list li + li { margin-top: 8px; }
+.page-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; }
+.page-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+.service-page .contact-band .page-links a { color: inherit; }
+
+.beekeeping-intro h1 { font-size: clamp(2.35rem, 4.2vw, 4rem); }
+.beekeeping-product .feature {
+  grid-template-areas: "heading photo" "copy photo";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  row-gap: 16px;
+}
+.beekeeping-product .feature--reverse { grid-template-areas: "photo heading" "photo copy"; }
+.beekeeping-product .feature > .service-photo { grid-area: photo; width: min(100%, 500px); justify-self: center; }
+.beekeeping-product-heading { grid-area: heading; }
+.beekeeping-product-heading .actions { margin-top: 12px; }
+.beekeeping-product-copy { grid-area: copy; }
+.beekeeping-product-copy > :first-child { margin-top: 0; }
+@media (max-width: 760px) {
+  .beekeeping-product .feature { grid-template: "heading" "photo" "copy" / minmax(0, 1fr); }
+}
+
+.toys-video-heading { margin-top: 2rem; }
+
+.secondary-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(225px, 25vw, 350px);
+  padding-block: clamp(38px, 5vw, 70px);
+  background: var(--walnut);
+  color: #fffaf2;
+}
+.secondary-hero > img, .secondary-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.secondary-hero > img { z-index: -2; object-fit: cover; object-position: var(--secondary-photo-position, center); }
+.secondary-hero::after { content: ""; z-index: -1; background: linear-gradient(90deg, #20160eee 0%, #20160edd 44%, #20160ec0 68%, #20160e22 100%); }
+.secondary-hero h1 { max-width: 19ch; font-size: clamp(2.5rem, 4.5vw, 4.4rem); }
+.secondary-hero p { max-width: 60ch; margin-top: 16px; }
+.secondary-hero .actions { margin-top: 20px; }
+.secondary-hero :focus-visible { outline-color: #fff3ce; }
+.secondary-hero--classes { --secondary-photo-position: center 22%; }
+.secondary-hero--flooring { --secondary-photo-position: center 65%; }
+.secondary-hero .page-jump a { color: inherit; text-decoration: underline; }
+.consulting-options { margin-top: 24px; }
+.consulting-options h3 { font-size: clamp(1.42rem, 2.4vw, 2rem); }
+.class-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.class-projects img { aspect-ratio: 1.35; object-fit: contain; }
+.class-more { margin-top: 24px; }
+.class-more summary { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--accent); font-weight: 700; }
+.class-more[open] summary .icon { transform: rotate(180deg); }
+.blog-article { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 76px); align-items: start; }
+.blog-article .blog-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.blog-article .blog-images figure { margin: 0; }
+.blog-article .blog-images figure:first-child { grid-column: 1 / -1; }
+.blog-article .blog-images img { width: 100%; max-width: 480px; }
+.blog-article .blog-images figcaption { margin-top: 7px; color: var(--secondary); }
+.toys-brand { width: min(100%, 380px); height: auto; margin-bottom: 20px; }
+.toys-brand-photo { width: 100%; max-width: 620px; margin-inline: auto; }
+.toy-resource-guides { margin-top: 15px; }
+.toy-resource-guides a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-weight: 700; color: var(--accent); }
+.toy-resource-guides img { width: 100%; aspect-ratio: 1.4; object-fit: contain; background: var(--paper); }
+@media (max-width: 760px) {
+  .secondary-hero { min-height: 210px; }
+  .secondary-hero::after { background: linear-gradient(180deg, #20160ebe, #20160ede); }
+  .blog-article { grid-template-columns: minmax(0, 1fr); }
+  .class-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.toy-resource-guides { padding: 0; list-style: none; }
+.toy-video-link { display: block; width: min(100%, 460px); margin-bottom: 10px; color: var(--accent); font-weight: 700; }
+.toy-video-link img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 8px; background: var(--walnut); }
