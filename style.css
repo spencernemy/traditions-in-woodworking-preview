@@ -300,3 +300,8 @@ html[data-services="compact"] .related-service .text-link { margin-top: 0; }
 .comparison li { margin-top: 12px; }
 .comparison li a { color: var(--accent); font-weight: 700; }
 .comparison li p { color: var(--secondary); }
+
+/* Copy comparison shares the same layout, navigation and FAQ. */
+.copy-original,
+html[data-copy="original"] .copy-short { display: none; }
+html[data-copy="original"] .copy-original { display: block; }

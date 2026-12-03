@@ -1,5 +1,6 @@
 // Review choices change individual components on the same page.
 const options = new URLSearchParams(location.search);
+if (options.get('copy') === 'original') document.documentElement.dataset.copy = 'original';
 const heroCopy = new Map([
   ['b', {
     headline: 'Custom Cabinets for Columbia Kitchens and Baths',
@@ -24,6 +25,7 @@ if (options.get('services') === 'compact') document.documentElement.dataset.serv
 
 const explore = document.querySelector('.explore');
 const exploreControl = explore.querySelector('summary');
+if (options.get('menu') === 'explore') explore.open = true;
 
 document.addEventListener('pointerdown', (event) => {
   if (!explore.contains(event.target)) explore.open = false;
