@@ -1,22 +1,12 @@
 // Review choices change individual components on the same page.
 const options = new URLSearchParams(location.search);
 if (options.get('copy') === 'original') document.documentElement.dataset.copy = 'original';
-const heroCopy = new Map([
-  ['b', {
-    headline: 'Custom Cabinets for Columbia Kitchens and Baths',
-    support: 'Established in Columbia in 1995. Explore custom built-ins, furniture, and kitchen and bath remodeling.',
-  }],
-  ['c', {
-    headline: 'Kitchen & Bath Remodeling and Custom Cabinets',
-    support: 'Established in Columbia, Missouri, in 1995. Talk with us about cabinetry, built-ins, or a room update.',
-  }],
+const heroHeadlines = new Map([
+  ['b', 'Custom Cabinets for Columbia Kitchens and Baths'],
+  ['c', 'Kitchen & Bath Remodeling and Custom Cabinets'],
 ]);
-
-const alternateCopy = heroCopy.get(options.get('hero'));
-if (alternateCopy) {
-  document.querySelector('#hero-title').textContent = alternateCopy.headline;
-  document.querySelector('.hero-since').textContent = alternateCopy.support;
-}
+const alternateHeadline = heroHeadlines.get(options.get('hero'));
+if (alternateHeadline) document.querySelector('#hero-title').textContent = alternateHeadline;
 if (options.get('cta') === 'estimate') {
   document.querySelector('#hero-inquiry').textContent = 'Request an Estimate';
 }
@@ -78,12 +68,32 @@ function updatePhoto() {
   status.textContent = `Photo ${index + 1} of ${slides.length}. ${slides[index].querySelector('img').alt}.`;
 }
 
+const hero = document.querySelector('.home-hero');
+const manualMode = options.get('motion') === 'manual';
+let hovering = false;
+
 function pauseRotation() {
-  if (!rotationTimer) return;
   clearInterval(rotationTimer);
   rotationTimer = undefined;
+  rotationButton.removeAttribute('data-playing');
+  rotationButton.setAttribute('aria-label', 'Play slideshow');
   status.setAttribute('aria-live', 'polite');
-  rotationButton.textContent = 'Play slideshow';
+}
+
+function startRotation() {
+  if (manualMode || reduceMotion.matches || rotationTimer) return;
+
+  rotationButton.setAttribute('data-playing', '');
+  rotationButton.setAttribute('aria-label', 'Pause slideshow');
+  status.setAttribute('aria-live', 'off');
+  rotationTimer = setInterval(() => {
+    if (!hovering && !document.hidden) selectPhoto(selected + 1);
+  }, 5000);
+}
+
+function syncMotionPreference() {
+  rotationButton.hidden = manualMode || reduceMotion.matches;
+  if (rotationButton.hidden) pauseRotation();
 }
 
 function selectManually(index) {
@@ -91,36 +101,23 @@ function selectManually(index) {
   selectPhoto(index);
 }
 
-if (options.get('motion') === 'rotate') {
-  document.documentElement.dataset.motion = 'rotate';
-  rotationButton.hidden = false;
-  const hero = document.querySelector('.hero');
-  const syncMotionPreference = () => {
-    if (reduceMotion.matches) pauseRotation();
-    rotationButton.disabled = reduceMotion.matches;
-    rotationButton.textContent = reduceMotion.matches ? 'Slideshow off for reduced motion' : 'Play slideshow';
-  };
-
+if (!manualMode) {
   syncMotionPreference();
+  startRotation();
   reduceMotion.addEventListener('change', syncMotionPreference);
   rotationButton.addEventListener('click', () => {
-    if (rotationTimer) {
-      pauseRotation();
-      return;
-    }
-
-    status.setAttribute('aria-live', 'off');
-    rotationButton.textContent = 'Pause slideshow';
-    rotationTimer = setInterval(() => selectPhoto(selected + 1), 7000);
+    if (rotationTimer) pauseRotation();
+    else startRotation();
   });
-  hero.addEventListener('focusin', pauseRotation);
-  hero.addEventListener('pointerenter', pauseRotation);
+  hero.addEventListener('focusin', (event) => {
+    if (event.target !== rotationButton) pauseRotation();
+  });
+  hero.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') hovering = true;
+  });
+  hero.addEventListener('pointerleave', () => { hovering = false; });
   track.addEventListener('pointerdown', pauseRotation);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseRotation();
-  });
 }
-
 controls.querySelector('[data-photo-prev]').addEventListener('click', () => selectManually(selected - 1));
 controls.querySelector('[data-photo-next]').addEventListener('click', () => selectManually(selected + 1));
 dots.forEach((dot, index) => dot.addEventListener('click', () => selectManually(index)));
