@@ -42,26 +42,11 @@
 
 .toys-video-heading { margin-top: 2rem; }
 
-.secondary-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(225px, 25vw, 350px);
-  padding-block: clamp(38px, 5vw, 70px);
-  background: var(--walnut);
-  color: #fffaf2;
-}
-.secondary-hero > img, .secondary-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.secondary-hero > img { z-index: -2; object-fit: cover; object-position: var(--secondary-photo-position, center); }
-.secondary-hero::after { content: ""; z-index: -1; background: linear-gradient(90deg, #20160eee 0%, #20160edd 44%, #20160ec0 68%, #20160e22 100%); }
-.secondary-hero h1 { max-width: 19ch; font-size: clamp(2.5rem, 4.5vw, 4.4rem); }
-.secondary-hero p { max-width: 60ch; margin-top: 16px; }
-.secondary-hero .actions { margin-top: 20px; }
-.secondary-hero :focus-visible { outline-color: #fff3ce; }
-.secondary-hero--classes { --secondary-photo-position: center 22%; }
-.secondary-hero--flooring { --secondary-photo-position: center 65%; }
-.secondary-hero .page-jump a { color: inherit; text-decoration: underline; }
+.static-hero--classes { --hero-photo-position: center 22%; }
+.static-hero--flooring { --hero-photo-position: center 65%; }
+.static-hero--gallery { --hero-height: clamp(410px, 33vw, 488px); }
+.hero .page-jump { justify-content: center; margin-top: 8px; }
+.hero .page-jump a { color: inherit; text-decoration: underline; text-shadow: 0 1px 5px #1d140f; }
 .consulting-options { margin-top: 24px; }
 .consulting-options h3 { font-size: clamp(1.42rem, 2.4vw, 2rem); }
 .class-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -81,8 +66,7 @@
 .toy-resource-guides a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-weight: 700; color: var(--accent); }
 .toy-resource-guides img { width: 100%; aspect-ratio: 1.4; object-fit: contain; background: var(--paper); }
 @media (max-width: 760px) {
-  .secondary-hero { min-height: 210px; }
-  .secondary-hero::after { background: linear-gradient(180deg, #20160ebe, #20160ede); }
+  .static-hero--gallery { --hero-height: clamp(425px, 110vw, 480px); }
   .blog-article { grid-template-columns: minmax(0, 1fr); }
   .class-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
