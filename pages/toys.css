@@ -89,7 +89,6 @@
 .toy-story-feature--reverse .toy-story-media { grid-area: 1 / 1; }
 .toy-promo .toy-video-link { width: min(100%, 480px); margin: 0 auto; }
 .toy-reading { max-width: 68ch; margin-inline: auto; }
-.toy-story-media > .service-owner-note { width: min(100%, 480px); margin-inline: auto; }
 
 .toy-product-hero { padding-block: clamp(30px, 4.4vw, 66px); }
 .toy-product-layout {

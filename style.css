@@ -47,6 +47,7 @@ p { margin: 0; }
 .site-header { position: relative; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 76px; padding-inline: var(--gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
 .brand { display: block; width: min(100%, 337px); }
+.site-header .brand { width: min(100%, 520px); }
 .brand img { object-fit: contain; }
 .primary-nav { display: flex; align-items: center; gap: clamp(12px, 4vw, 54px); }
 .nav-link { min-height: 48px; padding-inline: 5px; display: flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
@@ -281,7 +282,6 @@ html[data-services="compact"] .home-compact-services { display: flex; margin-top
 .faq-list details[open] summary .icon { transform: rotate(180deg); }
 .faq-answer { max-width: 66ch; padding-bottom: 16px; color: var(--secondary); }
 .faq-answer a { color: var(--accent); }
-.faq-review-note { margin-top: 8px; font-size: .9375rem; font-weight: 700; }
 .contact-band { background: var(--walnut); color: #fff5e6; padding-block: clamp(42px, 6vw, 82px); }
 .contact-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 40px; }
 .contact-copy { flex: 1 1 440px; min-width: 0; }
@@ -292,7 +292,11 @@ html[data-services="compact"] .home-compact-services { display: flex; margin-top
 .toy-band .section-photo { object-position: 50% 49%; }
 .site-footer { padding-block: 31px; background: var(--paper); border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
-.site-footer .brand { width: min(300px, 100%); }
+.site-footer .brand { width: min(100%, 400px); }
+@media (600px < width < 1220px) {
+  /* Leave room for the footer links as the columns wrap. */
+  .site-footer .brand { width: clamp(300px, max(700px - 50vw, 100vw - 820px), 400px); }
+}
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 19px; }
 .site-footer nav a, .site-footer address a { display: inline-flex; align-items: center; min-height: 34px; }
 .site-footer address { min-width: 0; font-style: normal; }
@@ -309,11 +313,37 @@ html[data-services="compact"] .home-compact-services { display: flex; margin-top
   .explore-panel a { height: 100%; }
 }
 
+@media (min-width: 1024px) {
+  .header-inner {
+    /* Grow the cart track from its natural width so the navigation moves inward gradually. */
+    --cart-track: min(calc(50% - 8.5rem), calc((100vw - 1024px) * 1.2));
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, var(--cart-track));
+    padding-inline: min(var(--gutter), calc(4vw + (100vw - 1024px) / 5));
+  }
+  /* The grid supplies 16px. Reserve another 24px beside the logo. */
+  .site-header .brand { max-width: calc(100% - 24px); }
+}
+
+@media (width < 1024px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+}
+
 @media (max-width: 900px) {
-  .header-inner { grid-template-columns: 1fr auto auto; }
-  .feature--reading { grid-template-columns: minmax(0, 1fr); }
+  .feature--reading:not(:where(main:has(> .home-hero) .feature)) { grid-template-columns: minmax(0, 1fr); }
   .feature--reading .section-photo { width: min(100%, 650px); }
-  .feature--reading.feature--reverse > * { grid-area: auto; }
+  .feature--reading.feature--reverse:not(:where(main:has(> .home-hero) .feature)) > * { grid-area: auto; }
+}
+
+@media (760px < width <= 820px) {
+  main:has(> .home-hero) > section > .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  main:has(> .home-hero) > section > .feature--reverse > * { grid-area: auto; }
+  main:has(> .home-hero) > section > .feature .feature-copy h2 br { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -346,7 +376,7 @@ html[data-services="compact"] .home-compact-services { display: flex; margin-top
 
 @media (max-width: 560px) {
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 12px 0; }
-  .header-inner .brand { grid-column: 1 / -1; display: grid; align-items: center; min-height: 28px; }
+  .header-inner .brand { grid-column: 1 / -1; justify-self: center; width: min(100%, 440px); }
   .primary-nav { flex-wrap: wrap; }
   .nav-link { padding-inline: 3px; }
   .explore-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr)); width: calc(100% - 20px); padding: 8px; }

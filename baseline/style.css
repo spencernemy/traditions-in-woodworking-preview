@@ -36,6 +36,7 @@ p { margin: 0; }
 .site-header { position: relative; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 76px; padding-inline: var(--gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
 .brand { display: block; width: min(100%, 337px); }
+.site-header .brand { width: min(100%, 520px); }
 .brand img { object-fit: contain; }
 .primary-nav { display: flex; align-items: center; gap: clamp(12px, 4vw, 54px); }
 .nav-link { min-height: 48px; padding-inline: 5px; display: flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
@@ -152,14 +153,35 @@ h1 { font-size: clamp(3.15rem, 4.65vw, 5rem); }
 .toy-band .section-photo { object-position: 50% 49%; }
 .site-footer { padding-block: 31px; background: var(--paper); border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
-.site-footer .brand { width: min(300px, 100%); }
+.site-footer .brand { width: min(100%, 400px); }
+@media (600px < width < 1220px) {
+  /* Leave room for the footer links as the columns wrap. */
+  .site-footer .brand { width: clamp(300px, max(700px - 50vw, 100vw - 820px), 400px); }
+}
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 19px; }
 .site-footer nav a, .site-footer address a { display: inline-flex; align-items: center; min-height: 34px; }
 .site-footer address { font-style: normal; }
 .site-footer a:hover { color: var(--accent); }
 
+@media (min-width: 1024px) {
+  .header-inner {
+    /* Grow the cart track from its natural width so the navigation moves inward gradually. */
+    --cart-track: min(calc(50% - 8.5rem), calc((100vw - 1024px) * 1.2));
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, var(--cart-track));
+    padding-inline: min(var(--gutter), calc(4vw + (100vw - 1024px) / 5));
+  }
+  /* The grid supplies 16px. Reserve another 24px beside the logo. */
+  .site-header .brand { max-width: calc(100% - 24px); }
+}
+
+@media (width < 1024px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+}
+
 @media (max-width: 900px) {
-  .header-inner { grid-template-columns: 1fr auto auto; }
   .hero-shade { background: linear-gradient(90deg, #1d140fee 0%, #1d140fe6 35%, #1d140fc7 68%, #1d140f78 91%, #1d140f40); }
   .explore-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -183,7 +205,8 @@ h1 { font-size: clamp(3.15rem, 4.65vw, 5rem); }
 }
 
 @media (max-width: 560px) {
-  .header-inner { gap: 5px; padding-inline: 12px; }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 12px 0; }
+  .header-inner .brand { grid-column: 1 / -1; justify-self: center; width: min(100%, 440px); }
   .nav-link { padding-inline: 3px; }
   .explore-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 20px); padding: 8px; }
   .explore-panel a { font-size: .875rem; gap: 7px; }

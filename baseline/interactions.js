@@ -66,7 +66,11 @@ let previousWidth = track.clientWidth;
 new ResizeObserver(() => {
   if (track.clientWidth === previousWidth) return;
   previousWidth = track.clientWidth;
-  track.scrollTo({ left: displayed * previousWidth, behavior: 'instant' });
+  // Keep the requested photo if the width changes during a transition.
+  const left = selected * previousWidth;
+  if (Math.abs(track.scrollLeft - left) > 1) {
+    track.scrollTo({ left, behavior: 'instant' });
+  }
 }).observe(track);
 
 controls.hidden = false;

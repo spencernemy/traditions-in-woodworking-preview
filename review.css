@@ -21,8 +21,7 @@
   font-weight: 700;
 }
 .review-banner [aria-current="page"] { color: var(--ink); }
-.review-live-label,
-.review-faq-label {
+.review-live-label {
   display: inline-block;
   padding-inline: .35em;
   border: 1px solid currentColor;
@@ -33,5 +32,3 @@
   white-space: nowrap;
 }
 .cart { align-content: center; }
-.review-faq-intro { margin-top: 14px; max-width: 66ch; color: var(--secondary); }
-.review-faq-label { color: var(--accent); margin-inline-start: .25em; }
